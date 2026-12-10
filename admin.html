@@ -1,0 +1,68 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>РЈРїСЂР°РІР»РµРЅРёРµ Р·Р°РєР°Р·Р°РјРё вЂ” Р”РѕРјР°С€РЅСЏСЏ РєСѓС…РЅСЏ</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Р”РћРњРђРЁРќРР™ Р’РљРЈРЎ. РЎ Р”РЈРЁРћР™.</div>
+      <h1>РЈРїСЂР°РІР»РµРЅРёРµ Р·Р°РєР°Р·Р°РјРё</h1>
+      <p>РџР°РЅРµР»СЊ РІР»Р°РґРµР»СЊС†Р°</p>
+    </div>
+    <button id="refresh" class="button secondary">в†» РћР±РЅРѕРІРёС‚СЊ</button>
+  </header>
+
+  <main class="container">
+    <section class="connection panel">
+      <h2>РџРѕРґРєР»СЋС‡РµРЅРёРµ</h2>
+      <label>РђРґСЂРµСЃ Worker API
+        <input id="api-url" value="http://127.0.0.1:8791"
+          placeholder="https://РёРјСЏ.workers.dev">
+      </label>
+      <label>РљР»СЋС‡ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°
+        <input id="admin-token" type="password"
+          autocomplete="off" placeholder="Р’РІРµРґРёС‚Рµ ADMIN_TOKEN">
+      </label>
+      <div class="connection-row">
+        <button id="connect" class="button primary">РџРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ</button>
+        <span id="connection-status" class="muted">РќРµ РїРѕРґРєР»СЋС‡РµРЅРѕ</span>
+      </div>
+      <p class="hint">РљР»СЋС‡ С…СЂР°РЅРёС‚СЃСЏ С‚РѕР»СЊРєРѕ РІ РїР°РјСЏС‚Рё СЌС‚РѕР№ РІРєР»Р°РґРєРё Рё РЅРµ Р·Р°РїРёСЃС‹РІР°РµС‚СЃСЏ РІ С„Р°Р№Р»С‹.</p>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>РћР¶РёРґР°СЋС‚ РѕРїР»Р°С‚С‹</span><strong id="count-pending">0</strong></article>
+      <article class="stat"><span>РџСЂРёРЅСЏС‚С‹</span><strong id="count-accepted">0</strong></article>
+      <article class="stat"><span>Р’С‹РїРѕР»РЅСЏСЋС‚СЃСЏ</span><strong id="count-preparing">0</strong></article>
+      <article class="stat"><span>Р“РѕС‚РѕРІС‹</span><strong id="count-ready">0</strong></article>
+    </section>
+
+    <section class="orders-section">
+      <div class="section-heading">
+        <div>
+          <h2>Р—Р°РєР°Р·С‹</h2>
+          <p id="orders-caption">РџРѕРґРєР»СЋС‡РёС‚РµСЃСЊ, С‡С‚РѕР±С‹ Р·Р°РіСЂСѓР·РёС‚СЊ Р·Р°РєР°Р·С‹.</p>
+        </div>
+        <select id="filter">
+          <option value="all">Р’СЃРµ Р·Р°РєР°Р·С‹</option>
+          <option value="pending_payment">РћР¶РёРґР°СЋС‚ РѕРїР»Р°С‚С‹</option>
+          <option value="accepted">РџСЂРёРЅСЏС‚С‹</option>
+          <option value="preparing">Р’С‹РїРѕР»РЅСЏСЋС‚СЃСЏ</option>
+          <option value="ready">Р“РѕС‚РѕРІС‹</option>
+        </select>
+      </div>
+      <div id="orders" class="orders">
+        <div class="empty">РЎРЅР°С‡Р°Р»Р° РїРѕРґРєР»СЋС‡РёС‚РµСЃСЊ Рє Worker API.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>РџР°РЅРµР»СЊ СѓРїСЂР°РІР»РµРЅРёСЏ Р·Р°РєР°Р·Р°РјРё В· Р”РѕРјР°С€РЅРёР№ РІРєСѓСЃ. РЎ РґСѓС€РѕР№.</footer>
+</body>
+</html>

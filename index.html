@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Управление заказами — Домашняя кухня</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">ДОМАШНИЙ ВКУС. С ДУШОЙ.</div>
+      <h1>Управление заказами</h1>
+      <p>Панель владельца</p>
+    </div>
+    <button id="refresh" class="button secondary">↻ Обновить</button>
+  </header>
+
+  <main class="container">
+    <section class="connection panel">
+      <h2>Подключение</h2>
+      <label>Адрес Worker API
+        <input id="api-url" value="https://worker.vikamisustina76.workers.dev"
+          placeholder="https://имя.workers.dev">
+      </label>
+      <label>Ключ администратора
+        <input id="admin-token" type="password"
+          autocomplete="off" placeholder="Введите ADMIN_TOKEN">
+      </label>
+      <div class="connection-row">
+        <button id="connect" class="button primary">Подключиться</button>
+        <span id="connection-status" class="muted">Не подключено</span>
+      </div>
+      <p class="hint">Ключ хранится только в памяти этой вкладки и не записывается в файлы.</p>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Ожидают оплаты</span><strong id="count-pending">0</strong></article>
+      <article class="stat"><span>Приняты</span><strong id="count-accepted">0</strong></article>
+      <article class="stat"><span>Выполняются</span><strong id="count-preparing">0</strong></article>
+      <article class="stat"><span>Готовы</span><strong id="count-ready">0</strong></article>
+    </section>
+
+    <section class="orders-section">
+      <div class="section-heading">
+        <div>
+          <h2>Заказы</h2>
+          <p id="orders-caption">Подключитесь, чтобы загрузить заказы.</p>
+        </div>
+        <select id="filter">
+          <option value="all">Все заказы</option>
+          <option value="pending_payment">Ожидают оплаты</option>
+          <option value="accepted">Приняты</option>
+          <option value="preparing">Выполняются</option>
+          <option value="ready">Готовы</option>
+        </select>
+      </div>
+      <div id="orders" class="orders">
+        <div class="empty">Сначала подключитесь к Worker API.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Панель управления заказами · Домашний вкус. С душой.</footer>
+</body>
+</html>
